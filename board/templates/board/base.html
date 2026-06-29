@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lost & Found{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'board/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lost & Found</h1>
+            <nav>
+                <a href="{% url 'post_list' %}">Board</a>
+                <a href="{% url 'post_create' %}" class="btn">Report Item</a>
+            </nav>
+        </header>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>

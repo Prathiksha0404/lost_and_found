@@ -1,0 +1,78 @@
+{% extends 'board/base.html' %}
+
+{% block content %}
+<div class="search-section">
+    <form method="GET" action="{% url 'post_list' %}" class="search-form">
+        <input type="text" name="q" class="form-control" placeholder="Search items..."
+            value="{{ current_query|default:'' }}">
+        <select name="category" class="form-select">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if current_category == cat.id|slugify %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="posts-grid">
+    {% for post in posts %}
+    <div class="post-card">
+        <div class="post-header">
+            <span class="badge {% if post.post_type == 'Lost' %}badge-lost{% else %}badge-found{% endif %}">
+                {{ post.post_type }}
+            </span>
+            <span class="post-date">{{ post.date_posted|date:"M d, Y" }}</span>
+        </div>
+        <div class="post-body">
+            <h3 class="post-title">{{ post.title }}</h3>
+            <div class="post-category">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                {{ post.category.name }}
+            </div>
+            <p class="post-desc">{{ post.description }}</p>
+        </div>
+        <div class="post-footer">
+            <div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <strong>Location:</strong> {{ post.location }}
+            </div>
+            <div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                    </path>
+                </svg>
+                <strong>Contact:</strong> {{ post.contact_info }}
+            </div>
+            <form method="POST" action="{% url 'post_resolve' post.pk %}" style="margin-top: 10px;">
+                {% csrf_token %}
+                <button type="submit" class="btn"
+                    style="width: 100%; padding: 0.5rem; font-size: 0.85rem; background-color: {% if post.post_type == 'Lost' %}var(--found-color){% else %}var(--accent-color){% endif %};"
+                    onclick="return confirm('Are you sure you want to resolve this item? It will be removed from the board.');">
+                    {% if post.post_type == 'Lost' %}I Found This!{% else %}Owner got this!!!{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state" style="grid-column: 1 / -1;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem; opacity: 0.5;">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3>No items found</h3>
+        <p>There are currently no verified lost or found items that match your search.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

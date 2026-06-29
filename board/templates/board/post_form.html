@@ -1,0 +1,61 @@
+{% extends 'board/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Report Lost or Found Item</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.post_type.id_for_label }}">Report Type</label>
+            {{ form.post_type }}
+            {% if form.post_type.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.post_type.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">Item Name</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.title.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.category.id_for_label }}">Category</label>
+            {{ form.category }}
+            {% if form.category.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.category.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.description.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.location.id_for_label }}">Location (Where lost/found)</label>
+            {{ form.location }}
+            {% if form.location.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.location.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.contact_info.id_for_label }}">Contact Information</label>
+            {{ form.contact_info }}
+            {% if form.contact_info.errors %}
+            <div class="error" style="color: #ef4444; font-size: 0.85rem; margin-top: 5px;">{{ form.contact_info.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Submit Report</button>
+    </form>
+</div>
+{% endblock %}
